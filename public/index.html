@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRID WORKS | Proiecte de case și structuri de rezistență, Brașov</title>
+<meta name="description" content="GRID WORKS: arhitectură și rezistență pentru case, plus suport de structură și AutoCAD pentru arhitecți și ingineri. Brașov.">
+<meta name="theme-color" content="#0e1f2f">
+<style>
+/* CULORI: schimbi aici paleta întregului site */
+:root{--ink:#0e1f2f;--ink2:#1b3349;--steel:#5d7183;--line:#d3dae0;--bg:#f3f4f5;--white:#fff;--acc:#e8590c;--wa:#1faa59}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;font:17px/1.6 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:84px}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,7vw,3.8rem);max-width:15ch}
+h2{font-size:clamp(1.6rem,4.5vw,2.4rem)}
+h3{font-size:1.15rem;letter-spacing:0}
+p{margin:0 0 1em;max-width:60ch}
+section{padding:64px 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--acc);color:#fff;border-color:var(--acc);cursor:pointer}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.btn:hover{filter:brightness(.92)}
+
+/* antet: logo, 2 categorii, Sună */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.top .w{display:flex;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.08em;text-decoration:none;margin-right:auto;height:56px;display:flex;align-items:center}
+.logo b{color:var(--acc)}
+.call{display:none;font-weight:700;text-decoration:none;border:2px solid #fff;padding:6px 14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;order:3;width:calc(100% + 40px);margin:0 -20px;background:var(--ink2)}
+.tabs a{padding:13px 8px;text-align:center;font-weight:700;text-decoration:none;color:#fff;border-bottom:3px solid transparent;font-size:.95rem}
+.tabs a:hover{border-bottom-color:var(--acc)}
+@media(min-width:760px){.call{display:block}.tabs{order:2;display:flex;width:auto;margin:0 24px 0 0;background:none}.tabs a{padding:0 16px;line-height:53px}}
+
+
+.hero{background:var(--ink);color:#fff;padding:40px 0 8px}
+.hero p{color:#c9d5de}
+.lab{font-weight:700;font-size:1.2rem;margin:32px 0 12px}
+.split{display:grid;gap:14px;margin:0 0 32px}
+@media(min-width:760px){.split{grid-template-columns:1fr 1fr}}
+.pane{padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:6px;border-radius:6px;transition:transform .15s}
+.pane:hover{transform:translateY(-3px)}
+.pane.a{background:var(--acc)}
+.pane.b{background:var(--ink2);border:2px solid #4a6580}
+.pane svg{width:100%;max-width:260px;height:auto;margin:10px 0}
+.pane h2{margin:0;font-size:1.55rem}
+.pane p{margin:0;color:#fff}
+.pane .go{align-self:flex-start;background:#fff;color:var(--ink);padding:12px 18px;font-weight:700;border-radius:4px;margin-top:6px}
+.pane .go::after{content:" \2192"}
+
+
+/* rânduri de servicii */
+.rows>div{display:grid;grid-template-columns:1fr;gap:4px 28px;padding:20px 0;border-top:1px solid var(--ink)}
+.rows>div:last-child{border-bottom:1px solid var(--ink)}
+.rows p{margin:0}
+@media(min-width:700px){.rows>div{grid-template-columns:1fr 2fr}}
+.lead{color:var(--steel);font-size:1.1rem}
+
+/* pachet client */
+.pack{background:var(--white);border:2px solid var(--ink);padding:24px;margin:28px 0}
+.pack ul,.two ul{margin:0 0 1em;padding-left:20px}
+.pack li,.two li{margin-bottom:.35em}
+.two{display:grid;gap:28px;margin:28px 0;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.two>div{border-left:4px solid var(--acc);padding-left:16px}
+ol.s{list-style:none;counter-reset:n;padding:0;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ol.s li{counter-increment:n;border-top:4px solid var(--ink);padding-top:10px}
+ol.s li::before{content:counter(n);display:block;font-size:1.9rem;font-weight:700;color:var(--steel)}
+.dark{background:var(--ink);color:#fff}
+.dark p,.dark li{color:#d3dde5}
+.dark .rows>div{border-color:#34506a}
+.dark .lead{color:#9fb2c1}
+
+/* contact */
+.ct{background:var(--white);border-top:1px solid var(--line)}
+.g2{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+label{display:block;font-weight:700;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;font-size:16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+textarea{min-height:120px}
+.chk{display:flex;gap:10px;font-weight:400;font-size:.92rem}
+.chk input{width:22px;height:22px;margin:2px 0 0;flex:none}
+#msg{margin-top:14px;font-weight:700}
+
+/* subsol */
+footer{background:var(--ink);color:#b6c4d0;padding:36px 0;font-size:.92rem}
+footer a{color:#fff}
+.fl{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0}
+
+/* bară fixă pe mobil: Sună, WhatsApp, Contact */
+body{padding-bottom:64px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--ink);box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+.bar a{min-height:54px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-decoration:none}
+.bar .t{background:var(--ink2)}.bar .u{background:var(--wa)}.bar .c{background:var(--acc)}
+.wa{display:none;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:40px;box-shadow:0 4px 14px rgba(0,0,0,.3);position:fixed;right:20px;bottom:20px;z-index:30}
+.wa svg{width:22px;height:22px;fill:#fff}
+@media(min-width:760px){.bar{display:none}.wa{display:flex}body{padding-bottom:0}}
+/* pachete, galerie, întrebări */
+.pk{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:24px 0}
+.card{background:var(--white);border:2px solid var(--ink);padding:22px;position:relative}
+.card.rec{border-color:var(--acc)}
+.tag{position:absolute;top:-13px;left:16px;background:var(--acc);color:#fff;font-size:.8rem;font-weight:700;padding:2px 10px}
+.card ul{padding-left:20px;margin:0}
+.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.gal figure{margin:0;background:var(--white);border:1px solid var(--line)}
+.gal .ph{aspect-ratio:4/3;background:#dfe5ea;color:var(--steel);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal svg{width:70%}
+.gal figcaption{padding:12px 14px}
+.gal figcaption span{display:block;color:var(--steel);font-size:.92rem}
+details{border-top:1px solid var(--ink);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--ink)}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0}
+</style>
+</head>
+<body>
+
+<!-- Ilustrații proprii (desen tehnic) folosite de pagină -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="casa" viewBox="0 0 240 150"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M10 134h220"/><path d="M34 134V68h172v66"/><path d="M22 68l98-46 98 46z"/><rect x="104" y="92" width="32" height="42"/><rect x="52" y="86" width="30" height="24"/><rect x="158" y="86" width="30" height="24"/><path d="M34 146h172M34 142v8M206 142v8" stroke-width="1"/></g></symbol>
+  <symbol id="cadru" viewBox="0 0 240 150"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M10 134h220M24 134v-12h192v12"/><path d="M50 122V40M120 122V40M190 122V40"/><path d="M36 40h168M36 84h168"/><path d="M62 40v82M112 84v38M128 84v38M178 40v82" stroke-width="1" stroke-dasharray="4 4"/><path d="M50 22h140M50 17v10M190 17v10" stroke-width="1"/></g></symbol>
+  <symbol id="wi" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 4.900 18.700L22 22l-1.300-5A10 10 0 0 0 12 2zm4.600 13.600c-.2.600-1.200 1.100-1.700 1.200-.5.100-1.100.100-3-.7-2.500-1-4.100-3.600-4.300-3.800-.1-.2-1-1.400-1-2.600s.6-1.900.9-2.100c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .5l-.4.600c-.2.200-.3.400-.1.600.2.300.7 1.200 1.600 1.900 1.100.9 2 1.200 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.2.400-.2.600-.1l1.800.9c.3.100.5.200.5.300.1.200.1.700-.1 1.400z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="w">
+    <a class="logo" href="#sus">GRID <b>WORKS</b></a>
+    <nav class="tabs"><a href="#clienti">Pentru clienți</a><a href="#profesionisti">Pentru profesioniști</a></nav>
+    <a class="call" data-tel>Sună</a>
+  </div>
+</header>
+
+<!-- ===== HERO: alegi categoria din prima secundă ===== -->
+<div class="hero" id="sus">
+  <div class="w">
+    <h1>Proiecte de case, de la schiță la structură.</h1>
+    <p>GRID WORKS din Brașov face arhitectură și rezistență pentru case, și sprijină arhitecții și inginerii cu calcul structural și desen AutoCAD.</p>
+    <div class="lab">Cu ce te putem ajuta? Apasă pe varianta ta:</div>
+    <div class="split">
+      <a class="pane a" href="#clienti"><h2>Vreau să-mi construiesc o casă</h2><p>Proiect complet: arhitectură și rezistență.</p><svg aria-hidden="true"><use href="#casa"/></svg><span class="go">Vreau un proiect</span></a>
+      <a class="pane b" href="#profesionisti"><h2>Sunt arhitect sau inginer</h2><p>Preiau structura și desenul când ai prea mult de lucru.</p><svg aria-hidden="true"><use href="#cadru"/></svg><span class="go">Vreau o colaborare</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CATEGORIA 1: CLIENȚI ===== -->
+<section id="clienti">
+  <div class="w">
+    <h2>Proiect complet de casă, într-un singur loc</h2>
+    <p class="lead">Ai un teren și vrei o casă. Noi facem planșele de arhitectură și de rezistență, coordonate între ele, și te ajutăm cu pașii care urmează.</p>
+    <div class="pk">
+      <div class="card"><h3>DTAC, pentru autorizare</h3><p>Documentația cerută de primărie pentru autorizația de construire.</p><ul><li>Arhitectură: planuri, fațade, secțiuni</li><li>Rezistență: calcul și planșe de structură</li></ul></div>
+      <div class="card rec"><span class="tag">Recomandat</span><h3>Proiect complet</h3><p>DTAC, proiect tehnic și detalii de execuție, ca să construiești fără improvizații.</p><ul><li>Tot ce include DTAC</li><li>Detalii de execuție și armare</li><li>Liste de cantități, la cerere</li></ul></div>
+    </div>
+    <a class="btn" href="#contact">Cer o ofertă gratuită</a>
+
+    <h2 style="margin-top:56px">Pe lângă planșe, te ajutăm și cu</h2>
+    <div class="rows">
+      <div><h3>Certificat de urbanism și avize</h3><p>Îți spunem ce acte îți trebuie și în ce ordine, ca să nu pierzi timp.</p></div>
+      <div><h3>Instalații</h3><p>Electrice, sanitare și termice, prin specialiști parteneri, coordonate cu proiectul.</p></div>
+      <div><h3>Studiu geotehnic și topografie</h3><p>Te îndrumăm către specialiști; fundațiile se dimensionează pe baza lui.</p></div>
+      <div><h3>Randări 3D, opțional</h3><p>Vezi casa înainte să o construiești.</p></div>
+      <div><h3>Asistență pe șantier</h3><p>Vizite, clarificări și soluții când apare o situație neprevăzută, în Brașov și împrejurimi.</p></div>
+    </div>
+
+    <h2 style="margin-top:56px">Cum decurge</h2>
+    <ol class="s">
+      <li><h3>Ne spui ce vrei</h3><p>Teren, buget, câte camere.</p></li>
+      <li><h3>Primești oferta</h3><p>Preț și termen clare.</p></li>
+      <li><h3>Proiectăm</h3><p>Arhitectură, apoi structură.</p></li>
+      <li><h3>Predăm proiectul</h3><p>Plus corecturile cerute la verificare.</p></li>
+    </ol>
+
+    <h2 id="proiecte" style="margin-top:56px">Proiecte exemplu</h2>
+    <div class="gal" id="gal"></div>
+
+    <h2 style="margin-top:56px">Întrebări frecvente</h2>
+    <details><summary>Cât durează un proiect?</summary><p>[Completează: de exemplu 4-8 săptămâni, în funcție de complexitate]. Îți spunem termenul exact în ofertă.</p></details>
+    <details><summary>Ce acte îmi trebuie ca să încep?</summary><p>De obicei certificatul de urbanism, extrasul de carte funciară și studiul geotehnic. Te ajutăm să afli exact ce ai nevoie pentru terenul tău.</p></details>
+    <details><summary>Pot modifica un proiect existent?</summary><p>Da. Adaptăm planurile și refacem partea de structură, dacă se schimbă pereți portanți sau suprafața.</p></details>
+  </div>
+</section>
+
+<!-- ===== CATEGORIA 2: PROFESIONIȘTI ===== -->
+<section class="dark" id="profesionisti">
+  <div class="w">
+    <h2>Pentru arhitecți și ingineri: partener pe structură</h2>
+    <p class="lead">Ai proiecte în lucru și nu mai ajungi la toate? Preiau partea de rezistență sau de desen, la termenul stabilit. Rămâi tu cu clientul.</p>
+    <div class="rows">
+      <div><h3>Calcul structural</h3><p>Pentru locuințe și clădiri mici, conform normativelor în vigoare.</p></div>
+      <div><h3>Planșe de rezistență</h3><p>Cofraje, armare și detalii, livrate în DWG și PDF.</p></div>
+      <div><h3>Desen și editare AutoCAD</h3><p>Desen de la zero, refaceri și corecturi în planșe existente.</p></div>
+      <div><h3>Arhitectură, la cerere</h3><p>Dacă proiectul are nevoie și de arhitectură, o facem împreună.</p></div>
+    </div>
+    <div class="two">
+      <div><h3>Ce ne trimiți</h3><ul><li>Planuri de arhitectură în DWG sau PDF</li><li>Tema și cerințele clientului</li><li>Studiul geotehnic, dacă există</li></ul></div>
+      <div><h3>Ce primești</h3><ul><li>Memoriu și calcul structural</li><li>Planșe de rezistență în DWG și PDF</li><li>Modificări după observațiile verificatorului</li></ul></div>
+    </div>
+    <a class="btn" href="#contact">Propune o colaborare</a>
+  </div>
+</section>
+
+<!-- ===== DESPRE ===== -->
+<section>
+  <div class="w">
+    <h2>Despre GRID WORKS</h2>
+    <p>Suntem o echipă din Brașov cu experiență de șantier. Proiectăm structuri știind cum se toarnă, se armează și se montează, deci soluțiile noastre se pot executa. [Completează: ani de experiență, atestări, tipuri de clădiri, număr de proiecte.]</p>
+  </div>
+</section>
+
+<!-- ===== CONTACT: formularul se conectează mai târziu (vezi CONFIG.formEndpoint) ===== -->
+<section class="ct" id="contact">
+  <div class="w g2">
+    <div>
+      <h2>Spune-ne despre proiect</h2>
+      <form id="f" novalidate>
+        <label>Nume<input name="nume" required autocomplete="name"></label>
+        <label>Telefon<input name="tel" type="tel" required autocomplete="tel"></label>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label>Cu ce te putem ajuta
+          <select name="tip"><option>Casă nouă, arhitectură și rezistență</option><option>Doar proiect de rezistență</option><option>Colaborare, sunt arhitect sau inginer</option><option>Altceva</option></select>
+        </label>
+        <label>Mesaj<textarea name="mesaj" required placeholder="Locație, suprafață, termen dorit"></textarea></label>
+        <label class="chk"><input type="checkbox" name="gdpr" required>Sunt de acord ca datele mele să fie folosite pentru a primi un răspuns.</label>
+        <button class="btn" type="submit">Trimite mesajul</button>
+        <div id="msg" role="status"></div>
+      </form>
+    </div>
+    <div>
+      <h2>Sau scrie-ne direct</h2>
+      <p>Telefon: <a data-tel></a></p>
+      <p>Email: <a data-mail></a></p>
+      <p><a class="btn o" data-wa target="_blank" rel="noopener">Scrie pe WhatsApp</a></p>
+      <p data-oras></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SUBSOL ===== -->
+<footer>
+  <div class="w">
+    <strong style="color:#fff">GRID WORKS</strong>
+    <p style="margin:6px 0">[Denumire firmă SRL, CUI, nr. Reg. Com., adresă sediu, Brașov]</p>
+    <div class="fl">
+      <a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a>
+      <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener">ANPC SAL, soluționarea alternativă a litigiilor</a>
+      <!-- SOL: platforma europeană a fost închisă în iulie 2025. Dacă vrei totuși linkul, scoate comentariul:
+      <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">SOL</a> -->
+      <a href="#">Politica de confidențialitate</a>
+      <a href="#">Termeni și condiții</a>
+    </div>
+    <div>© <span id="an"></span> GRID WORKS. Toate drepturile rezervate.</div>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Contact rapid"><a class="t" data-tel>Sună</a><a class="u" data-wa target="_blank" rel="noopener">WhatsApp</a><a class="c" href="#contact">Contact</a></nav>
+<a class="wa" data-wa target="_blank" rel="noopener" aria-label="Scrie pe WhatsApp"><svg aria-hidden="true"><use href="#wi"/></svg>WhatsApp</a>
+
+<script>
+/* DATELE TALE: schimbi doar aici */
+/* PROIECTE EXEMPLU: adaugi un rând pentru fiecare proiect.
+   img: pui poza în folderul public/proiecte/ și scrii numele ei, de ex. "proiecte/casa1.jpg". Gol = desen provizoriu. */
+var PROIECTE=[
+  {titlu:"Casă parter, 110 mp",detalii:"Structură din zidărie confinată",img:""},
+  {titlu:"Casă P+M, 150 mp",detalii:"Structură pe cadre din beton armat",img:""},
+  {titlu:"Casă P+1, 180 mp",detalii:"Arhitectură și rezistență",img:""}
+];
+var CONFIG={
+  telefon:"0749 380 976",
+  whatsapp:"40749380976",
+  email:"contact@gridworks.ro",   // înlocuiește cu emailul real
+  oras:"Brașov, România",
+  formEndpoint:""                 // lipești aici adresa serviciului de formular, mai târziu
+};
+function q(s){return document.querySelectorAll(s)}
+q("[data-tel]").forEach(function(e){if(!e.textContent.trim())e.textContent=CONFIG.telefon;e.href="tel:+"+CONFIG.whatsapp});
+q("[data-mail]").forEach(function(e){e.textContent=CONFIG.email;e.href="mailto:"+CONFIG.email});
+q("[data-wa]").forEach(function(e){e.href="https://wa.me/"+CONFIG.whatsapp});
+q("[data-oras]").forEach(function(e){e.textContent=CONFIG.oras});
+document.getElementById("an").textContent=new Date().getFullYear();
+
+/* galeria de proiecte */
+document.getElementById("gal").innerHTML=PROIECTE.map(function(x){
+  var ph=x.img?'<img src="'+x.img+'" alt="'+x.titlu+'" loading="lazy">':'<svg aria-hidden="true"><use href="#casa"/></svg>';
+  return '<figure><div class="ph">'+ph+'</div><figcaption><strong>'+x.titlu+'</strong><span>'+x.detalii+'</span></figcaption></figure>';
+}).join("");
+
+/* formular */
+var f=document.getElementById("f"),m=document.getElementById("msg");
+f.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(!f.checkValidity()){f.reportValidity();return}
+  if(!CONFIG.formEndpoint){m.textContent="Formularul se activează în curând. Până atunci, scrie-ne pe WhatsApp sau sună-ne.";return}
+  fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f)})
+    .then(function(r){if(!r.ok)throw 0;f.reset();m.textContent="Mesaj trimis. Revenim în curând."})
+    .catch(function(){m.textContent="Mesajul nu a plecat. Încearcă pe WhatsApp sau sună-ne."});
+});
+</script>
+</body>
+</html>
